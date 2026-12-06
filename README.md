@@ -14,14 +14,14 @@ A discovery prompt can identify hidden state during one review. Adding the instr
 
 The practice asks an agent to:
 
-1. **Start with the affected decision.** Trace the state and material dependencies relevant to the authorized task.
+1. **Start with the affected decision.** Trace the state and material dependencies relevant to the authorised task.
 2. **Describe what it finds.** Record the machine, its sources, transition rules, and unresolved questions.
-3. **Preserve the discovery.** Update the established registry through its permitted writer when the edit is authorized and in scope.
+3. **Preserve the discovery.** Update the established registry through its permitted writer when the edit is authorised and in scope.
 4. **Check before acting.** Recheck state, dependencies, guards, authority, and required evidence before a consequential transition.
 5. **Verify the result.** Establish the post-state from authoritative evidence and leave unconfirmed effects unverified.
-6. **Harden when authorized.** Improve source behavior and test the relevant failure and concurrency cases within the task's scope.
+6. **Harden when authorised.** Improve source behaviour and test the relevant failure and concurrency cases within the task's scope.
 
-Link existing definitions and tests. Partial entries are acceptable. Keep facts, hypotheses, and unknowns distinct; investigate missing details only when the authorized task requires them. Hold a consequential transition if a material precondition remains unresolved.
+Link existing definitions and tests. Partial entries are acceptable. Keep facts, hypotheses, and unknowns distinct; investigate missing details only when the authorised task requires them. Hold a consequential transition if a material precondition remains unresolved.
 
 Applications include authentication and sessions, checkout, multi-step forms, background jobs, caches, installers, deployment workflows, approval processes, and ownership handoffs.
 
@@ -31,8 +31,8 @@ No package installation is required. The addendum is Markdown guidance for an ag
 
 1. **Add the instructions.** Copy the complete block from [add-to-your-AGENTS.md](add-to-your-AGENTS.md) into your project's applicable `AGENTS.md`. Incorporate it alongside existing instructions and ownership rules.
 2. **Confirm the file loads.** Follow the [agent setup](#agent-setup) guidance for your tool. `example.AGENTS-Codex.md` and `example.AGENTS-Antigravity.md` are reference files; adopted instructions belong in the file your agent actually loads.
-3. **Apply it to the current task.** Start with the affected workflow. Check existing definitions and registry entries before adding anything. Create or update an entry for a material discovery only when the edit is authorized, in scope, and made by or through the permitted writer. Otherwise, report the proposed entry or change.
-4. **Add a registry reference when needed.** Once a registry exists, the applicable repository `AGENTS.md` should explain its purpose and when to consult it. Add a missing reference only when that edit is authorized and in scope; otherwise report the proposed addition.
+3. **Apply it to the current task.** Start with the affected workflow. Check existing definitions and registry entries before adding anything. Create or update an entry for a material discovery only when the edit is authorised, in scope, and made by or through the permitted writer. Otherwise, report the proposed entry or change.
+4. **Add a registry reference when needed.** Once a registry exists, the applicable repository `AGENTS.md` should explain its purpose and when to consult it. Add a missing reference only when that edit is authorised and in scope; otherwise report the proposed addition.
 
 For the repository reference, use a short pointer such as:
 
@@ -115,7 +115,7 @@ Keep any Claude-specific guidance alongside the import. The official documentati
 
 ### Other coding agents
 
-Load the block through the tool's documented instruction mechanism. Check supported filenames, scope, precedence, and import behavior. The [AGENTS.md project](https://agents.md/) describes the format and supporting tools.
+Load the block through the tool's documented instruction mechanism. Check supported filenames, scope, precedence, and import behaviour. The [AGENTS.md project](https://agents.md/) describes the format and supporting tools.
 
 ## What belongs in the registry?
 
@@ -124,9 +124,9 @@ Write concise, source-linked entries. Record unknowns where evidence is incomple
 | Area | What to capture |
 | --- | --- |
 | Identity and scope | A stable machine ID, the affected workflow or decision, and material dependencies. |
-| Authoritative sources | Code, definitions, configuration, and records that establish behavior or execution facts. |
+| Authoritative sources | Code, definitions, configuration, and records that establish behaviour or execution facts. |
 | State dimensions | Meaningful states, independent dimensions, and constraints on their combinations. |
-| Transitions | Triggering events, guards, authorized actors, and intended effects. |
+| Transitions | Triggering events, guards, authorised actors, and intended effects. |
 | Invariants and recovery | Rules that must remain true, failure cases, and recovery paths. |
 | Evidence and uncertainty | Observed facts, hypotheses, unknowns, and links to existing definitions and tests. |
 | Hardening and resolution | What is documented, enforced, and verified; unresolved transitions; deferred risks; and source and verification references retained after resolution. |
@@ -144,7 +144,7 @@ Link to authoritative runtime or task records for current execution state. Do no
 
 For example, a request log may establish that an upload was attempted without proving that the server committed the file. A timeout can leave the outcome uncertain. Any next consequential action must account for that uncertainty, the retry rules, and the actor's authority.
 
-A model describes allowed behavior; evidence establishes observed behavior. Neither grants permission. Apply authority already established for the task. Identifying a problem does not authorize remediation.
+A model describes allowed behaviour; evidence establishes observed behaviour. Neither grants permission. Apply authority already established for the task. Identifying a problem does not authorise remediation.
 
 ## Documented, enforced, and verified
 
@@ -152,17 +152,17 @@ A model describes allowed behavior; evidence establishes observed behavior. Neit
 | --- | --- |
 | **Documented** | The states, transitions, and constraints have been described. |
 | **Enforced** | The implementation applies the relevant rules. |
-| **Verified** | Tests or observations support a stated behavior within an identified scope. |
+| **Verified** | Tests or observations support a stated behaviour within an identified scope. |
 
 A written guard does not establish that code enforces it. An enforcement mechanism does not establish that every relevant path has been tested.
 
-When hardening is authorized and in scope, test relevant **invalid, duplicate, stale, interrupted, and concurrent transitions**. State the coverage and remaining gaps. Document deferred risks without unrelated refactors.
+When hardening is authorised and in scope, test relevant **invalid, duplicate, stale, interrupted, and concurrent transitions**. State the coverage and remaining gaps. Document deferred risks without unrelated refactors.
 
-The addendum guides agent behavior. Runtime guarantees require implementation, tests, and operational controls appropriate to the application. The practice also depends on the agent loading and following the instructions.
+The addendum guides agent behaviour. Runtime guarantees require implementation, tests, and operational controls appropriate to the application. The practice also depends on the agent loading and following the instructions.
 
 ## Keep the work proportionate
 
-Follow the authorized task and its material dependencies. Include relevant discoveries encountered during the task, including those from completed stages. Do not inspect unrelated completed work solely to populate the registry.
+Follow the authorised task and its material dependencies. Include relevant discoveries encountered during the task, including those from completed stages. Do not inspect unrelated completed work solely to populate the registry.
 
 Use the project's canonical registry for materially relevant implicit, uncertain, or weakly enforced machines. Workflows that are already explicit and adequately verified do not need entries solely for inventory completeness. Create a registry when there is an actual discovery to record. Avoid empty or competing inventories, and do not conceal genuine findings to make the inventory appear empty.
 
