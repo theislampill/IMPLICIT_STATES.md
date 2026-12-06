@@ -85,8 +85,6 @@ Booleans can be appropriate, and some state dimensions are independent. The aim 
 | [example.AGENTS-Codex.md](example.AGENTS-Codex.md) | Shows the maintainer's personal Codex configuration as an optional integration reference. Adapt the relevant parts to your project. |
 | [example.AGENTS-Antigravity.md](example.AGENTS-Antigravity.md) | Shows the maintainer's personal Google Antigravity configuration as an optional integration reference. Adapt the relevant parts to your project. |
 
-The instruction block defines the practice; this README explains its use. The personal examples are optional.
-
 The instruction block defines the practice; this README explains its use. The personal example is optional.
 
 The `IMPLICIT_STATES.md` registry belongs to **each adopting project** and records that project's discoveries. This repository provides reusable instructions, not a prepopulated registry for your application.
