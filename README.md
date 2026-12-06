@@ -6,7 +6,7 @@ An [`AGENTS.md`](https://agents.md/) addendum for coding agents to discover impl
 
 The practice covers state embedded in flags, files, queues, stages, and ownership conventions. Discoveries go into the adopting project's `IMPLICIT_STATES.md` registry, or its established equivalent, with links to authoritative sources and verification evidence.
 
-[Quick start](#quick-start) · [Instruction block](add-to-your-AGENTS.md) · [Personal configuration example](example.AGENTS.md) · [What is an implicit state machine?](#what-is-an-implicit-state-machine)
+[Quick start](#quick-start) · [Instruction block](add-to-your-AGENTS.md) · [Personal configuration example for Codex](example.AGENTS-Codex.md) · [Personal configuration example for Antigravity](example.AGENTS-Antigravity.md) · [What is an implicit state machine?](#what-is-an-implicit-state-machine)
 
 ## What the practice does
 
@@ -30,7 +30,7 @@ Applications include authentication and sessions, checkout, multi-step forms, ba
 No package installation is required. The addendum is Markdown guidance for an agent that loads and follows it.
 
 1. **Add the instructions.** Copy the complete block from [add-to-your-AGENTS.md](add-to-your-AGENTS.md) into your project's applicable `AGENTS.md`. Incorporate it alongside existing instructions and ownership rules.
-2. **Confirm the file loads.** Follow the [agent setup](#agent-setup) guidance for your tool. `example.AGENTS.md` is a reference file; adopted instructions belong in the file your agent actually loads.
+2. **Confirm the file loads.** Follow the [agent setup](#agent-setup) guidance for your tool. `example.AGENTS-Codex.md` and `example.AGENTS-Antigravity.md` are reference files; adopted instructions belong in the file your agent actually loads.
 3. **Apply it to the current task.** Start with the affected workflow. Check existing definitions and registry entries before adding anything. Create or update an entry for a material discovery only when the edit is authorized, in scope, and made by or through the permitted writer. Otherwise, report the proposed entry or change.
 4. **Add a registry reference when needed.** Once a registry exists, the applicable repository `AGENTS.md` should explain its purpose and when to consult it. Add a missing reference only when that edit is authorized and in scope; otherwise report the proposed addition.
 
@@ -82,7 +82,10 @@ Booleans can be appropriate, and some state dimensions are independent. The aim 
 | --- | --- |
 | [README.md](README.md) | Explains the practice, adoption steps, and evidence boundaries. |
 | [add-to-your-AGENTS.md](add-to-your-AGENTS.md) | Contains the complete instruction block to incorporate into agent guidance. |
-| [example.AGENTS.md](example.AGENTS.md) | Shows the maintainer's personal configuration as an optional integration reference. Adapt the relevant parts to your project. |
+| [example.AGENTS-Codex.md](example.AGENTS-Codex.md) | Shows the maintainer's personal Codex configuration as an optional integration reference. Adapt the relevant parts to your project. |
+| [example.AGENTS-Antigravity.md](example.AGENTS-Antigravity.md) | Shows the maintainer's personal Google Antigravity configuration as an optional integration reference. Adapt the relevant parts to your project. |
+
+The instruction block defines the practice; this README explains its use. The personal examples are optional.
 
 The instruction block defines the practice; this README explains its use. The personal example is optional.
 
@@ -95,6 +98,10 @@ File discovery, precedence, and imports depend on the agent and its configuratio
 ### Codex
 
 Codex reads `AGENTS.md` through an instruction-file hierarchy. Put the block in the applicable guidance file and account for `AGENTS.override.md` and more local instructions. OpenAI's [AGENTS.md documentation](https://learn.chatgpt.com/docs/agent-configuration/agents-md) describes discovery, precedence, limits, and setup verification.
+
+### Google Antigravity
+
+Google Antigravity loads `AGENTS.md` and `GEMINI.md` cumulatively across global (`~/.gemini/AGENTS.md`, `~/.gemini/GEMINI.md`, `~/.gemini/config/`) and workspace scopes (including parent folders up to the repository root), with closer rules winning on conflict. Modular rules in `.agents/rules/*.md` or `~/.gemini/config/rules/*.md` require YAML frontmatter with a valid `trigger` (`always_on`, `model_decision`, `glob`, or `manual`). Google's [Antigravity Rules documentation](https://antigravity.google/docs/rules/) covers discovery, precedence, limits, and setup.
 
 ### Claude Code
 
