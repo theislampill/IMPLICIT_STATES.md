@@ -6,7 +6,13 @@ An [`AGENTS.md`](https://agents.md/) addendum for coding agents to discover impl
 
 The practice covers state embedded in flags, files, queues, stages, and ownership conventions. Discoveries go into the adopting project's `IMPLICIT_STATES.md` registry, or its established equivalent, with links to authoritative sources and verification evidence.
 
-[Quick start](#quick-start) · [Instruction block](add-to-your-AGENTS.md) · [Personal configuration example for Codex](example.AGENTS-Codex.md) · [Personal configuration example for Antigravity](example.AGENTS-Antigravity.md) · [Personal configuration example for Claude Code](example.CLAUDE.md) · [What is an implicit state machine?](#what-is-an-implicit-state-machine)
+[Quick start](#quick-start) · [Instruction block](add-to-your-AGENTS.md)
+
+[What is an implicit state machine?](#what-is-an-implicit-state-machine)
+
+#### Personal configuration examples 
+
+| [Example for Antigravity](example.AGENTS-Antigravity.md) | [Example for Codex](example.AGENTS-Codex.md) | [Example for Claude Code](example.CLAUDE.md) |
 
 ## What the practice does
 
@@ -82,8 +88,8 @@ Booleans can be appropriate, and some state dimensions are independent. The aim 
 | --- | --- |
 | [README.md](README.md) | Explains the practice, adoption steps, and evidence boundaries. |
 | [add-to-your-AGENTS.md](add-to-your-AGENTS.md) | Contains the complete instruction block to incorporate into agent guidance. |
-| [example.AGENTS-Codex.md](example.AGENTS-Codex.md) | Shows the maintainer's personal Codex configuration as an optional integration reference. Adapt the relevant parts to your project. |
 | [example.AGENTS-Antigravity.md](example.AGENTS-Antigravity.md) | Shows the maintainer's personal Google Antigravity configuration as an optional integration reference. Adapt the relevant parts to your project. |
+| [example.AGENTS-Codex.md](example.AGENTS-Codex.md) | Shows the maintainer's personal Codex configuration as an optional integration reference. Adapt the relevant parts to your project. |
 | [example.CLAUDE.md](example.CLAUDE.md) | Shows the maintainer's personal Claude Code configuration as an optional integration reference. Adapt the relevant parts to your project. |
 
 The instruction block defines the practice; this README explains its use. The personal examples are optional.
