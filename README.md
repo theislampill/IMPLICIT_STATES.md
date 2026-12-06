@@ -6,7 +6,7 @@ An [`AGENTS.md`](https://agents.md/) addendum for coding agents to discover impl
 
 The practice covers state embedded in flags, files, queues, stages, and ownership conventions. Discoveries go into the adopting project's `IMPLICIT_STATES.md` registry, or its established equivalent, with links to authoritative sources and verification evidence.
 
-[Quick start](#quick-start) · [Instruction block](add-to-your-AGENTS.md) · [Personal configuration example for Codex](example.AGENTS-Codex.md) · [Personal configuration example for Antigravity](example.AGENTS-Antigravity.md) · [What is an implicit state machine?](#what-is-an-implicit-state-machine)
+[Quick start](#quick-start) · [Instruction block](add-to-your-AGENTS.md) · [Personal configuration example for Codex](example.AGENTS-Codex.md) · [Personal configuration example for Antigravity](example.AGENTS-Antigravity.md) · [Personal configuration example for Claude Code](example.CLAUDE.md) · [What is an implicit state machine?](#what-is-an-implicit-state-machine)
 
 ## What the practice does
 
@@ -30,7 +30,7 @@ Applications include authentication and sessions, checkout, multi-step forms, ba
 No package installation is required. The addendum is Markdown guidance for an agent that loads and follows it.
 
 1. **Add the instructions.** Copy the complete block from [add-to-your-AGENTS.md](add-to-your-AGENTS.md) into your project's applicable `AGENTS.md`. Incorporate it alongside existing instructions and ownership rules.
-2. **Confirm the file loads.** Follow the [agent setup](#agent-setup) guidance for your tool. `example.AGENTS-Codex.md` and `example.AGENTS-Antigravity.md` are reference files; adopted instructions belong in the file your agent actually loads.
+2. **Confirm the file loads.** Follow the [agent setup](#agent-setup) guidance for your tool. `example.AGENTS-Codex.md`, `example.AGENTS-Antigravity.md`, and `example.CLAUDE.md` are reference files; adopted instructions belong in the file your agent actually loads.
 3. **Apply it to the current task.** Start with the affected workflow. Check existing definitions and registry entries before adding anything. Create or update an entry for a material discovery only when the edit is authorised, in scope, and made by or through the permitted writer. Otherwise, report the proposed entry or change.
 4. **Add a registry reference when needed.** Once a registry exists, the applicable repository `AGENTS.md` should explain its purpose and when to consult it. Add a missing reference only when that edit is authorised and in scope; otherwise report the proposed addition.
 
@@ -84,8 +84,9 @@ Booleans can be appropriate, and some state dimensions are independent. The aim 
 | [add-to-your-AGENTS.md](add-to-your-AGENTS.md) | Contains the complete instruction block to incorporate into agent guidance. |
 | [example.AGENTS-Codex.md](example.AGENTS-Codex.md) | Shows the maintainer's personal Codex configuration as an optional integration reference. Adapt the relevant parts to your project. |
 | [example.AGENTS-Antigravity.md](example.AGENTS-Antigravity.md) | Shows the maintainer's personal Google Antigravity configuration as an optional integration reference. Adapt the relevant parts to your project. |
+| [example.CLAUDE.md](example.CLAUDE.md) | Shows the maintainer's personal Claude Code configuration as an optional integration reference. Adapt the relevant parts to your project. |
 
-The instruction block defines the practice; this README explains its use. The personal example is optional.
+The instruction block defines the practice; this README explains its use. The personal examples are optional.
 
 The `IMPLICIT_STATES.md` registry belongs to **each adopting project** and records that project's discoveries. This repository provides reusable instructions, not a prepopulated registry for your application.
 
