@@ -91,6 +91,8 @@ Booleans can be appropriate, and some state dimensions are independent. The aim 
 | [example.AGENTS-Antigravity.md](example.AGENTS-Antigravity.md) | Shows the maintainer's personal Google Antigravity configuration as an optional integration reference. Adapt the relevant parts to your project. |
 | [example.AGENTS-Codex.md](example.AGENTS-Codex.md) | Shows the maintainer's personal Codex configuration as an optional integration reference. Adapt the relevant parts to your project. |
 | [example.CLAUDE.md](example.CLAUDE.md) | Shows the maintainer's personal Claude Code configuration as an optional integration reference. Adapt the relevant parts to your project. |
+| [skills/architectural-inquest/SKILL.md](skills/architectural-inquest/SKILL.md) | Reusable, explicitly invoked Agent Skill for read-only whole-repository architectural inquests. |
+| [skills/architectural-inquest/agents/openai.yaml](skills/architectural-inquest/agents/openai.yaml) | Optional Codex sidecar metadata enforcing explicit-only invocation (`$architectural-inquest`). |
 
 The instruction block defines the practice; this README explains its use. The personal examples are optional.
 
@@ -174,3 +176,18 @@ Use the project's canonical registry for materially relevant implicit, uncertain
 For new workflows, define consequential states, transitions, guards, and recovery in the appropriate source from the outset. Use a representation that fits the project: clear data structures, explicit transition functions, or a state-machine library where useful. The practice requires neither a particular framework nor a single flat list of states.
 
 Mark resolved entries and retain their source and verification references so later work can trace the finding and its resolution. Report material findings, changes, and unresolved transitions with links to the relevant entries instead of repeating an unchanged inventory.
+
+## Companion skill: Architectural Inquest
+
+This repository also distributes a standalone, explicitly invoked Agent Skill at [skills/architectural-inquest/SKILL.md](skills/architectural-inquest/SKILL.md).
+
+Whereas `add-to-your-AGENTS.md` governs continuous state-machine discipline during ordinary authorised work, `architectural-inquest` is commissioned periodically for strictly read-only, whole-repository investigation across architecture, behavioural assurance, agent economy, and obligation closure. Keeping it as an on-demand skill avoids loading its full instruction body into every routine task.
+
+### Using the skill
+
+- **As an Agent Skill:** Copy `skills/architectural-inquest/` into your coding agent's documented skills directory (for example, `.agents/skills/` for Codex or Google Antigravity, or `.claude/skills/` for Claude Code) and invoke it explicitly, such as: *"Use the architectural-inquest skill on this repository."*
+- **Codex explicit-only enforcement:** The included [agents/openai.yaml](skills/architectural-inquest/agents/openai.yaml) sidecar sets `policy.allow_implicit_invocation: false` so Codex only loads the skill when explicitly invoked (`$architectural-inquest`).
+- **Claude Code explicit-only opt-in:** `SKILL.md` uses portable Agent Skills frontmatter (see [Agent Skills specification](https://agentskills.io/specification)). If you copy the skill into `.claude/skills/architectural-inquest/` and want Claude Code to block implicit auto-invocation mechanically, add `disable-model-invocation: true` to your local copy's YAML frontmatter.
+- **In an ordinary chat:** Copy the instruction body directly from [skills/architectural-inquest/SKILL.md](skills/architectural-inquest/SKILL.md) beneath the YAML frontmatter. No separate `INQUEST.md` copy is maintained.
+
+During an inquest on a repository that maintains an `IMPLICIT_STATES.md` registry, the agent should consult the registry as read-only evidence and report any proposed registry additions rather than modifying repository files.

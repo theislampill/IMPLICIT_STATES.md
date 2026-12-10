@@ -1,0 +1,5 @@
+interface:
+  display_name: "Architectural Inquest"
+  short_description: "Read-only whole-repository architectural convergence and closure-economy inquest."
+policy:
+  allow_implicit_invocation: false
