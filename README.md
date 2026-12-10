@@ -6,6 +6,15 @@ An [`AGENTS.md`](https://agents.md/) addendum for coding agents to discover impl
 
 The practice covers state embedded in flags, files, queues, stages, and ownership conventions. Discoveries go into the adopting project's `IMPLICIT_STATES.md` registry, or its established equivalent, with links to authoritative sources and verification evidence.
 
+This repository offers two separate practices:
+
+| | Implicit-state addendum | Architectural Inquest skill |
+| --- | --- | --- |
+| **Form** | Instruction block for the guidance your agent always loads | Agent Skill, loaded only when explicitly invoked |
+| **Use for** | Ordinary authorised work that touches stateful workflows | A commissioned, read-only, whole-repository inquest |
+| **Writes** | Registry entries, when authorised and in scope | Nothing; reports proposed changes |
+| **Start here** | [Quick start](#quick-start) | [Using the skill](#using-the-skill) |
+
 [Quick start](#quick-start) · [Instruction block](add-to-your-AGENTS.md)
 
 [What is an implicit state machine?](#what-is-an-implicit-state-machine)
@@ -35,8 +44,12 @@ Applications include authentication and sessions, checkout, multi-step forms, ba
 
 No package installation is required. The addendum is Markdown guidance for an agent that loads and follows it.
 
-1. **Add the instructions.** Copy the complete block from [add-to-your-AGENTS.md](add-to-your-AGENTS.md) into your project's applicable `AGENTS.md`. Incorporate it alongside existing instructions and ownership rules.
-2. **Confirm the file loads.** Follow the [agent setup](#agent-setup) guidance for your tool. `example.AGENTS-Codex.md`, `example.AGENTS-Antigravity.md`, and `example.CLAUDE.md` are reference files; adopted instructions belong in the file your agent actually loads.
+1. **Add the instructions.** Copy the complete block from [add-to-your-AGENTS.md](add-to-your-AGENTS.md) into your project's applicable `AGENTS.md`. Incorporate it alongside existing instructions and ownership rules. The block's first line is its title; make it a heading in your file. The personal examples use `# Implicit state-machine hardening` and also add this line to their `# Workflow` section to say when it applies:
+
+   > When starting, resuming, reviewing, or advancing consequential work, apply `# Implicit state-machine hardening` before relying on a materially relevant machine’s state or advancing an affected transition.
+
+   That line is the maintainer's integration choice, not part of the block.
+2. **Confirm the file loads.** Use the check for your tool in [agent setup](#agent-setup). `example.AGENTS-Codex.md`, `example.AGENTS-Antigravity.md`, and `example.CLAUDE.md` are reference files; adopted instructions belong in the file your agent actually loads. A successful load shows that the agent received the text, not that it applies it; application is visible only in the agent's work and reports.
 3. **Apply it to the current task.** Start with the affected workflow. Check existing definitions and registry entries before adding anything. Create or update an entry for a material discovery only when the edit is authorised, in scope, and made by or through the permitted writer. Otherwise, report the proposed entry or change.
 4. **Add a registry reference when needed.** Once a registry exists, the applicable repository `AGENTS.md` should explain its purpose and when to consult it. Add a missing reference only when that edit is authorised and in scope; otherwise report the proposed addition.
 
@@ -96,6 +109,8 @@ Booleans can be appropriate, and some state dimensions are independent. The aim 
 
 The instruction block defines the practice; this README explains its use. The personal examples are optional.
 
+Each personal example is the maintainer's own configuration as of its commit, not platform documentation; follow [agent setup](#agent-setup) and the linked vendor documentation for loading behaviour. Each example embeds the block's rules verbatim as a `# Implicit state-machine hardening` section; when the block changes, the examples are updated in the same commit.
+
 The `IMPLICIT_STATES.md` registry belongs to **each adopting project** and records that project's discoveries. This repository provides reusable instructions, not a prepopulated registry for your application.
 
 ## Agent setup
@@ -104,21 +119,27 @@ File discovery, precedence, and imports depend on the agent and its configuratio
 
 ### Codex
 
-Codex reads `AGENTS.md` through an instruction-file hierarchy. Put the block in the applicable guidance file and account for `AGENTS.override.md` and more local instructions. OpenAI's [AGENTS.md documentation](https://learn.chatgpt.com/docs/agent-configuration/agents-md) describes discovery, precedence, limits, and setup verification.
+Codex reads `AGENTS.md` through an instruction-file hierarchy. Put the block in the applicable guidance file and account for `AGENTS.override.md` and more local instructions. Codex stops adding instruction files once their combined size reaches `project_doc_max_bytes` (32 KiB by default), so a block in a large instruction chain can be cut off.
+
+**Check:** from the repository root, run `codex --ask-for-approval never "Summarize the current instructions."` and confirm the summary includes the block. OpenAI's [AGENTS.md documentation](https://learn.chatgpt.com/docs/agent-configuration/agents-md) describes discovery, precedence, limits, and setup verification.
 
 ### Google Antigravity
 
-Google Antigravity loads `AGENTS.md` and `GEMINI.md` cumulatively across global (`~/.gemini/AGENTS.md`, `~/.gemini/GEMINI.md`, `~/.gemini/config/`) and workspace scopes (including parent folders up to the repository root), with closer rules winning on conflict. Modular rules in `.agents/rules/*.md` or `~/.gemini/config/rules/*.md` require YAML frontmatter with a valid `trigger` (`always_on`, `model_decision`, `glob`, or `manual`). Google's [Antigravity Rules documentation](https://antigravity.google/docs/rules/) covers discovery, precedence, limits, and setup.
+Google Antigravity combines all the rules it finds rather than replacing one file with another. It loads `AGENTS.md` or `GEMINI.md` (also under `.agents/`) and `.agents/rules/*.md` in the workspace folder and each parent folder up to the repository root, but not from subfolders below the workspace. Global rules are `~/.gemini/AGENTS.md`, `~/.gemini/GEMINI.md`, `~/.gemini/config/AGENTS.md`, or `~/.gemini/config/GEMINI.md`, plus modular rules in `~/.gemini/config/rules/*.md`. `AGENTS.md` and `GEMINI.md` need no frontmatter and are always active. Each modular rule file needs YAML frontmatter with a valid `trigger` (`always_on`, `model_decision`, `glob`, or `manual`); a file without one is silently discarded. Antigravity truncates a rule file above 24,000 bytes, and demotes the largest files to pointers when active rules exceed a 20,000-token budget.
+
+**Check:** confirm the block sits in one of these locations, in a file under those limits. Google's [Antigravity Rules documentation](https://antigravity.google/docs/rules/) covers discovery, limits, and setup.
 
 ### Claude Code
 
-Claude Code supports `AGENTS.md`, but automatic loading depends on its version, settings, and other instruction files. To import it explicitly, add this line to a `CLAUDE.md` beside your `AGENTS.md`:
+By default, Claude Code reads `AGENTS.md` only when no `CLAUDE.md`, `.claude/CLAUDE.md`, or `CLAUDE.local.md` exists in the working directory or above it; otherwise it reads the `CLAUDE.md` files instead. Reading `AGENTS.md` directly requires Claude Code v2.1.277 or later, and the **Project instructions** setting changes the default. To load it regardless, import it from a `CLAUDE.md` beside your `AGENTS.md`:
 
 ```markdown
 @AGENTS.md
 ```
 
-Keep any Claude-specific guidance alongside the import. The official documentation explains [AGENTS.md loading](https://code.claude.com/docs/en/memory#agentsmd) and [sharing one instruction file](https://code.claude.com/docs/en/memory#share-one-file-with-other-coding-tools).
+Keep any Claude-specific guidance alongside the import.
+
+**Check:** if Claude does not seem to know the block, follow the "My AGENTS.md isn't loading" section of the [AGENTS.md loading documentation](https://code.claude.com/docs/en/memory#agents-md). The same page explains [sharing one instruction file](https://code.claude.com/docs/en/memory#share-one-file-with-other-coding-tools).
 
 ### Other coding agents
 
@@ -185,9 +206,17 @@ Whereas `add-to-your-AGENTS.md` governs continuous state-machine discipline duri
 
 ### Using the skill
 
-- **As an Agent Skill:** Copy `skills/architectural-inquest/` into your coding agent's documented skills directory (for example, `.agents/skills/` for Codex or Google Antigravity, or `.claude/skills/` for Claude Code) and invoke it explicitly, such as: *"Use the architectural-inquest skill on this repository."*
+- **As an Agent Skill:** Copy the whole `skills/architectural-inquest/` folder into a skills directory your agent loads, then invoke it explicitly, such as: *"Use the architectural-inquest skill on this repository."*
+
+  | Agent | Project location | Personal or global location |
+  | --- | --- | --- |
+  | Codex | `.agents/skills/` (scanned from the working directory up to the repository root) | See [Codex skills documentation](https://learn.chatgpt.com/docs/build-skills) |
+  | Google Antigravity | `.agents/skills/` (workspace and parent folders up to the repository root) | `~/.gemini/config/skills/` |
+  | Claude Code | `.claude/skills/` (Claude Code does not read `.agents/`) | `~/.claude/skills/` |
+
 - **Codex explicit-only enforcement:** The included [agents/openai.yaml](skills/architectural-inquest/agents/openai.yaml) sidecar sets `policy.allow_implicit_invocation: false` so Codex only loads the skill when explicitly invoked (`$architectural-inquest`).
-- **Claude Code explicit-only opt-in:** `SKILL.md` uses portable Agent Skills frontmatter (see [Agent Skills specification](https://agentskills.io/specification)). If you copy the skill into `.claude/skills/architectural-inquest/` and want Claude Code to block implicit auto-invocation mechanically, add `disable-model-invocation: true` to your local copy's YAML frontmatter.
+- **Claude Code explicit-only opt-in:** `SKILL.md` uses portable Agent Skills frontmatter (see [Agent Skills specification](https://agentskills.io/specification)). If you want Claude Code to block implicit auto-invocation mechanically, add `disable-model-invocation: true` to your local copy's YAML frontmatter.
+- **Google Antigravity:** Antigravity's skills documentation describes no explicit-only setting. The skill's description restricts it to explicit commissions, but the agent can still choose to load it.
 - **In an ordinary chat:** Copy the instruction body directly from [skills/architectural-inquest/SKILL.md](skills/architectural-inquest/SKILL.md) beneath the YAML frontmatter. No separate `INQUEST.md` copy is maintained.
 
 During an inquest on a repository that maintains an `IMPLICIT_STATES.md` registry, the agent should consult the registry as read-only evidence and report any proposed registry additions rather than modifying repository files.
