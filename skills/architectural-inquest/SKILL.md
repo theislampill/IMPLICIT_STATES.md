@@ -78,6 +78,9 @@ When candidate and evaluator both change, preserve the original failure/criterio
 For composed guarantees, require a joint witness on the same subject under compatible time/order, configuration, assumptions, capacity and authority (local/pairwise passes and partial support do not prove the whole; retain useful scoped facts).
 Prefer enforceable tooling and explicit amendment boundaries over absolute unbypassability claims.
 
+Inspect available fix history, review/audit records and escalation or deferred-debt logs for defect classes that repeatedly bypass pre-review checks or attract scope-fenced point patches (including in verification harnesses).
+For any recurring class lacking a single canonical primitive or fast machine-checkable negative check, enumerate surviving sibling consumers or representations of the same invariant and classify class-closing consolidation in Section 4 (preserving warranted deferrals).
+
 ## 3. Agent economy, knowledge reuse & closure
 
 Examine AGENTS.md (or equivalent), discovery surfaces and handoffs as a cold-start executor.
