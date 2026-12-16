@@ -31,7 +31,7 @@ Invent no priors or coverage.
 Establish intended outcomes, commitments, acceptance criteria and domain assumptions; distinguish required from observed behavior and expose ambiguity, conflicts, vacuity, or unrealizability without silently adopting new requirements.
 
 Sketch the Day-1 ideal from requirements, domain semantics, supported environments, performance limits, implicit states and failed approaches.
-Derive necessary operations and dependencies from required effects and credible change tasks; 
+Derive necessary operations and dependencies from required effects and credible change tasks;
 diagnose divergence via SSOT, canonical implementation, deep modules, information hiding, cohesion/coupling, locality of change and actual correctness dependencies (data, configuration, timing, shared resources).
 Derive realizable strategies and migration sequences under admitted environmental behavior using actors’ actual observations, rights, ordering and capacity; 
 a temporary soft-metric setback may enable a cheaper legal transition, never at hard invariants’ or live duties’ expense.
@@ -51,17 +51,17 @@ Reuse authoritative records without parallel governance or registries; preserve 
 
 Exhibit indistinguishable observations/histories requiring different answers or behavior; distinguish authoritative, derived/stale, missing and negative information.
 Apply the inquiry rule; propose needed distinctions and eliminate redundant state in designs without unnecessary state machines.
-Separate safety from required progress and termination: state the quantifier, run population and scheduler/fairness assumptions and derive enabling conditions from blocking transitions or nonprogress cycles 
+Separate safety from required progress and termination: state the quantifier, run population and scheduler/fairness assumptions and derive enabling conditions from blocking transitions or nonprogress cycles
 (a reachable exit can coexist with endless waiting; fairness alone supplies no deadline).
 
 Examine material losses, trust boundaries, enforced effect authority/currentness vs. capability, intent/acknowledgment vs. achieved effect, stale/reordered operations and replay safety (reconcile uncertain effects before repetition unless replay is contractually safe).
-Distinguish stop requests from achieved containment and rollback/restart from restoring function, state, trust, protection and effects—deriving recovery under actual loss/version and pre-recovery resources, 
+Distinguish stop requests from achieved containment and rollback/restart from restoring function, state, trust, protection and effects—deriving recovery under actual loss/version and pre-recovery resources,
 verifying continuing protection and readiness/authority to resume and comparing timely fallback against retries.
 
 **Path:** Requirements & obligations | Entry points & owners | State/dependency/effect semantics | Implementation correspondence & end-to-end evidence | Gaps | Proposed check IDs.
 
 Cover relevant adversarial input/domain, ordering/clock, config/state churn, resource/dependency failure, suspend/restart, concurrency and throttling/backpressure.
-Match method and bound to the claim’s semantics (bounded checks alone do not prove unbounded claims), selecting proportionate executable contracts, type/lint rules, property/fuzz tests, trace conformance or formal verification; 
+Match method and bound to the claim’s semantics (bounded checks alone do not prove unbounded claims), selecting proportionate executable contracts, type/lint rules, property/fuzz tests, trace conformance or formal verification;
 preserve binding duties and minimum adequate coverage, rejecting discretionary checks whose cost outweighs value.
 
 **Check [ID]:** Enforced law & scope | Defective mutant/config | Intended discriminating failure | Valid counterpart/nontrigger | Command | Actionable diagnostic.
@@ -87,14 +87,14 @@ Examine AGENTS.md (or equivalent), discovery surfaces and handoffs as a cold-sta
 Diagnose architectural, informational, qualification, execution and authority bottlenecks across observed demand-to-acceptance flow (waiting, setup, retries, workarounds, shared capacity).
 Include unfinished as well as completed work’s residence within matched observation windows.
 Measure real discharge consistently—not activity proxies or displaced local gains—distinguishing implemented, integrated, delivered and accepted.
-When build, test, or qualification runtime is a material cost, never treat observed baseline duration as fixed: 
-decompose wall-clock from actual run logs, timestamps, or CI receipts by stage/suite (accounting for ≥80% of elapsed time, or flag missing timing telemetry as a gap), verify the actual execution environment and input/repo byte volume, 
+When build, test, or qualification runtime is a material cost, never treat observed baseline duration as fixed:
+decompose wall-clock from actual run logs, timestamps, or CI receipts by stage/suite (accounting for ≥80% of elapsed time, or flag missing timing telemetry as a gap), verify the actual execution environment and input/repo byte volume,
 and trace the top time sinks—plus any large gap between reported sub-timings and wall-clock—to concrete code-level causes (unpruned walks, O(N×M) inner loops, repeated checks or builds, serialization).
 
 Identify needless work and coordination to remove first; derive jointly feasible allocations and schedules from binding resources, dependencies, executor capability, information, authority and deadlines.
 Compare admission controls (check actual in-process counts and upstream waiting), single-obligation focus, shared prerequisites, batching, independent parallelism and deadline-protecting idle time, recomputing whole-path bottlenecks after interventions.
 Design recipient-ready continuation from version, state, prerequisites, pending interactions, live/time-sensitive duties, unresolved effects and authority across waits, interruption and succession; transfer or thresholds alone do not establish discharge.
-Before recommending parallelism or optimization, compute the single-unit critical-path floor (Amdahl bound) and audit actual concurrency and coupling blockers 
+Before recommending parallelism or optimization, compute the single-unit critical-path floor (Amdahl bound) and audit actual concurrency and coupling blockers
 (shared live-worktree writes, fixed temp paths/ports, timing/deadline-sensitive tests, re-invoked sibling suites, and direct/transitive hash, contract, or grammar pins).
 
 **Bottleneck:** Observed wall-clock & environment | Top units & % share (from logs/receipts, or missing-telemetry gap) | Code-level cause & data/re-execution multiplier | Critical-path floor & concurrency/coupling/pin blockers | Highest-leverage fix & estimated post-fix wall-clock.
